@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Danh sách bài viết
+{% endblock %}
+
+{% block content %}
+    <h1>Danh sách bài viết</h1>
+    {% for post in posts %}
+        <article class="post">
+            <h2><a href="{% url 'posts:page' slug=post.slug %}">{{ post.title }}</a></h2>
+            <p><strong>Ngày đăng:</strong>{{ post.date }}</p>
+            <p>{{ post.body }}</p> 
+        </article>
+    {% endfor %}
+{% endblock %}

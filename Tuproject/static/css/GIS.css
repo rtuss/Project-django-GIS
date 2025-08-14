@@ -1,0 +1,152 @@
+
+#GIS {
+    height: 600px;
+    margin-top: 10px;
+  }
+  .controls {
+    margin: 10px 0;
+  }
+  
+/* Nút tắt chỉ dẫn */
+#clear-btn {
+    position: fixed;
+    bottom: 80px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: white;
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+#clear-btn:hover {
+    background-color: #e8da1a;
+}
+
+#clear-btn::before {
+    content: "❌";
+    font-size: 40px;
+}
+  
+
+/* Nút hiện vị trí */
+#locate-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+#locate-btn:hover {
+    background-color: #e8da1a;
+}
+
+#locate-btn::before {
+    content: "📍";
+    font-size: 40px;
+}
+
+
+/* ĐÂY NÈ NHA NHA NHA*/
+.map-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column; /* Hàng dọc */
+    gap: 10px; /* Khoảng cách giữa các nút */
+    z-index: 1000; /* Để nổi lên trên bản đồ */
+}
+.search-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.search-input {
+    width: 300px;
+    height: 45px;
+    padding: 0 15px;
+    border: 2px solid #0dfd21;
+    border-radius: 25px 0 0 25px;
+    outline: none;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: #0063e4; /* Màu xanh lá khi focus */
+    box-shadow: 0 0 5px rgba(25, 135, 84, 0.5);
+}
+
+.search-button {
+    height: 45px;
+    padding: 0 20px;
+    background-color: #0dd9fd;
+    border: 2px solid #fd0d41;
+    border-radius: 0 25px 25px 0;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.search-button:hover {
+    background-color: #198731;
+    border-color: #198754;
+}
+
+/* Sidebar hiển thị thông tin địa điểm */
+#sidebar {
+    position: absolute;
+   
+    right: 20px;
+    width: 320px;
+    max-height: 80vh;
+    overflow-y: auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+    display: none; /* ẩn khi chưa chọn địa điểm */
+    font-family: 'Segoe UI', sans-serif;
+    color: #333;
+}
+
+
+
+#sidebar ul {
+    list-style-type: none;
+    padding: 0;
+  }
+  
+  #sidebar li {
+    margin-bottom: 8px;
+  }
+  
+  #sidebar button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    margin-left: 5px;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  
+  #sidebar button:hover {
+    background-color: #218838;
+  }
+  

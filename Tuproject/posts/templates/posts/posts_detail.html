@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    {{ post.title }}
+{% endblock %}
+
+{% block content %}
+<section>
+    <h1>{{ post.title }}</h1>
+    <div>{{ post.body }}</div>
+    <p><strong>Ngày đăng:</strong> {{ post.date }}</p>
+    <a href="{% url 'posts:list' %}">Quay lại</a>
+</section>
+{% endblock %}

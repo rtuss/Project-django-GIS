@@ -1,0 +1,476 @@
+pip install django
+{%extends "layout.html" %} {% load static %} {% block title %} Bản đồ thành phố
+{%endblock %} {% block map %}
+<link rel="stylesheet" href="{% static 'leaflet/leaflet.css' %}" />
+<link rel="stylesheet" href="{% static 'css/map.css' %}" />
+<link rel="stylesheet" href="{% static 'css/GIS.css' %}" />
+
+<script src="{% static 'leaflet/leaflet.js' %}"></script>
+
+<!-- Leaflet Routing Machine -->
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css"
+/>
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css"
+/>
+<script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.min.js"></script>
+
+<!-- Autocomplete -->
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/tomickigrzegorz/autocomplete@1.8.6/dist/css/autocomplete.min.css"
+/>
+<script src="https://cdn.jsdelivr.net/gh/tomickigrzegorz/autocomplete@1.8.6/dist/js/autocomplete.min.js"></script>
+{% endblock %} {% block content %}
+<section class="special-services">
+  <div class="container-fluid">
+    <!-- Tiêu đề -->
+    <div class="section-title text-center" data-aos="fade-up">
+      <h2>Bản đồ Tham quan du lịch TPHCM</h2>
+    </div>
+
+    <!-- Thanh tìm kiếm -->
+    <div class="search-bar">
+      <input
+        id="search"
+        class="search-input"
+        type="text"
+        placeholder="Tìm địa điểm tham quan..."
+      />
+      <button id="suggest-btn" class="search-button">Gợi ý gần bạn</button>
+    </div>
+
+    <!-- Bản đồ + Sidebar -->
+    <div class="row" style="height: 1200px; position: relative">
+      <div id="map" style="height: 100%"></div>
+
+      <!-- Nút điều khiển góc phải bản đồ -->
+      <div class="map-controls">
+        <button id="locate-btn" class="btn btn-primary m-1">Lấy vị trí</button>
+
+        <button id="clear-btn" class="btn btn-danger m-1">Xóa</button>
+      </div>
+    </div>
+
+    <!-- Tọa độ -->
+    <div
+      class="marker-position"
+      style="text-align: center; margin-top: 10px; font-weight: bold"
+    ></div>
+
+    <!-- Hình nền -->
+    <div class="services_mask">
+      <img
+        src="{% static 'assets/img/mask/mask09.svg' %}"
+        alt="Icon"
+        class="img-fluid mask_01"
+      />
+    </div>
+  </div>
+</section>
+{% endblock %} {% block script %}
+
+<script>
+  fetch("{% static 'assets/data/tour.json' %}")
+    .then((response) => response.json())
+    .then((data) => {
+      var locations = data;
+      console.log(locations); // kiểm tra dữ liệu load thành công
+
+      // Các đoạn code xử lý locations ở đây
+      initMap(locations); // Gọi hàm vẽ bản đồ
+    })
+    .catch((error) => {
+      console.error("Error loading JSON:", error);
+    });
+</script>
+
+<!-- 👉 Chèn initMap ở đây -->
+<script>
+  var currentMarker = null;
+  var routeControl = null;
+  var map = null; // thêm dòng này luôn cho chắc
+
+  var localReviews = JSON.parse(localStorage.getItem("localReviews")) || {}; // ✅ Luôn đọc localStorage khi load
+  function initMap(locations) {
+    // 👉 Thêm đầu hàm initMap
+
+    // Định nghĩa icon đỏ
+    var redIcon = L.icon({
+      iconUrl: "/static/assets/img/redMarker.png",
+      iconSize: [30, 45],
+      iconAnchor: [15, 45],
+      popupAnchor: [0, -45],
+    });
+
+    // 1. Khởi tạo bản đồ
+    map = L.map("map").setView([10.762622, 106.660172], 13);
+
+    // 2. Thêm Tile Layer nền
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap contributors",
+    }).addTo(map);
+
+    // 3. Thêm các Marker từ dữ liệu
+    locations.forEach((loc) => {
+      var marker = L.marker([loc.lat, loc.lng]).addTo(map);
+
+      // 3.1 Chuẩn bị HTML đánh giá người dùng
+      var userReviewsHTML = "";
+
+      if (loc.reviews && loc.reviews.length > 0) {
+        loc.reviews.forEach((reviews) => {
+          userReviewsHTML += `
+            <div style="text-align: left; margin-top: 10px;">
+              <strong>${reviews.user}</strong>
+              <p style="font-style: italic;">"${reviews.comment}"</p>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <img src="${
+                  reviews.avatar
+                }" alt="Avatar" style="width:30px;height:30px;border-radius:50%;">
+                <span style="color: orange;">${"⭐".repeat(
+                  Math.round(reviews.user_rating)
+                )} (${reviews.user_rating}/5)</span>
+              </div>
+            </div>
+            <hr/>
+          `;
+        });
+      } else {
+        userReviewsHTML = `<p style="font-style: italic;">Chưa có đánh giá nào.</p>`;
+      }
+
+      // ✅ BỔ SUNG: Nạp thêm review từ localStorage nếu có
+      if (localReviews[loc.name]) {
+        localReviews[loc.name].forEach((reviews) => {
+          userReviewsHTML += `
+            <div style="text-align: left; margin-top: 10px;">
+              <strong>${reviews.user}</strong>
+              <p style="font-style: italic;">"${reviews.comment}"</p>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <img src="/static/assets/img/Avator-2.png" alt="Avatar" style="width:30px;height:30px;border-radius:50%;">
+                <span style="color: orange;">⭐ (5/5)</span>
+              </div>
+            </div>
+            <hr/>
+          `;
+        });
+      }
+
+      // 3.2 Tạo nội dung popup
+      var popupContent = `
+<div style="text-align: center; width: 250px;">
+  <h3 style="color: #112D6E; font-weight: bold;">${loc.name}</h3>
+  <img src="${loc.imageUrl}" alt="${
+        loc.name
+      }" style="width:100%; height:120px; object-fit:cover; border-radius:8px; margin:10px 0;">
+  
+  <p style="color: rgba(0, 1, 2, 0.92); font-weight: bold;">Địa chỉ:</p>
+  <p>${loc.address}</p>
+
+  <p style="color: rgba(0, 1, 2, 0.92); font-weight: bold;">Giờ mở cửa:</p>
+  <p>${loc.openHours}</p>
+
+  <p style="color: rgba(0, 1, 2, 0.92); font-weight: bold;">Mô tả:</p>
+  <p>${loc.description}</p>
+
+  <p style="margin-top: 10px;">Đánh giá chung: ${"⭐".repeat(
+    Math.round(loc.rating)
+  )}</p>
+
+  <!-- 🛵 Nút tìm đường thêm vào đây -->
+  <button id="route-to-here-btn-${loc.name}" 
+  style="margin-top: 10px; background-color: #28a745; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer;">
+  🛵 Tìm đường tới đây
+</button>
+
+
+</div>
+
+<div id="reviews-section-${
+        loc.name
+      }" style="text-align: left; margin-top: 15px;">
+  <h4 style="color:rgb(17, 110, 22);">Đánh giá người dùng</h4>
+  ${userReviewsHTML}
+</div>
+
+<button id="add-review-btn-${
+        loc.name
+      }" style="margin-top: 10px; background-color: #007BFF; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">
+  ➕ Thêm nhận xét
+</button>
+
+<div id="review-form-${loc.name}" style="display: none; margin-top: 10px;">
+  <input type="text" id="username-input-${
+    loc.name
+  }" class="form-control" placeholder="Tên bạn" style="margin-bottom:5px;width: 100%;">
+  <textarea id="review-input-${
+    loc.name
+  }" class="form-control" rows="2" placeholder="Viết nhận xét..." style="width: 100%;"></textarea>
+  <button id="submit-review-btn-${
+    loc.name
+  }" class="btn btn-success btn-sm mt-2">Gửi</button>
+</div>
+`;
+
+      // 3.3 Gán popup cho marker
+      marker.bindPopup(popupContent);
+
+      // 👉 Thêm xử lý sự kiện popup mở ra
+      // Khi popup (cửa sổ thông tin) của marker được mở
+marker.on("popupopen", function () {
+
+  // 🔵 Bắt lấy nút "Tìm đường tới đây" theo id động
+  const routeBtn = document.getElementById(`route-to-here-btn-${loc.name}`);
+
+  // Nếu tìm thấy nút tìm đường
+  if (routeBtn) {
+    // Gán sự kiện khi bấm vào nút tìm đường
+    routeBtn.onclick = function () {
+
+      // Nếu chưa có vị trí hiện tại thì báo lỗi
+      if (!currentMarker) {
+        alert("Bạn cần lấy vị trí trước!");
+        return;
+      }
+
+      // Nếu đã có tuyến đường trước đó thì xóa tuyến cũ
+      if (routeControl) {
+        map.removeControl(routeControl);
+      }
+
+      // 🚗 Tạo tuyến đường mới từ vị trí hiện tại ➔ địa điểm được chọn
+      routeControl = L.Routing.control({
+        waypoints: [
+          currentMarker.getLatLng(),  // Điểm xuất phát (người dùng)
+          L.latLng(loc.lat, loc.lng)   // Điểm đích (địa điểm)
+        ],
+        routeWhileDragging: false,      // Không cho kéo chỉnh đường
+        createMarker: () => null,        // Không vẽ thêm marker nhỏ ở đầu/cuối tuyến
+        lineOptions: { styles: [{ color: "red", weight: 5 }] }, // Style đường đi: màu đỏ, dày 5px
+        router: L.Routing.osrmv1({
+          serviceUrl: "https://router.project-osrm.org/route/v1", // API OSRM miễn phí
+        }),
+      }).addTo(map); // Thêm tuyến đường vào bản đồ
+    };
+  }
+
+  // 🔵 Bắt lấy nút "➕ Thêm nhận xét" theo id động
+  var addReviewBtn = document.getElementById(`add-review-btn-${loc.name}`);
+  var reviewForm = document.getElementById(`review-form-${loc.name}`);
+  var submitReviewBtn = document.getElementById(`submit-review-btn-${loc.name}`);
+  var reviewsSection = document.getElementById(`reviews-section-${loc.name}`);
+
+  // Nếu tìm thấy đầy đủ các thành phần nhận xét
+  if (addReviewBtn && reviewForm && submitReviewBtn && reviewsSection) {
+
+    // 👉 Khi bấm nút "➕ Thêm nhận xét", hiển thị form nhập nhận xét
+    addReviewBtn.onclick = function () {
+      reviewForm.style.display = "block"; // Hiện form nhập tên + nhận xét
+    };
+
+    // 👉 Khi bấm nút "Gửi" nhận xét
+    submitReviewBtn.onclick = function () {
+
+      // Lấy giá trị từ ô input tên và nội dung nhận xét
+      const usernameInput = document.getElementById(`username-input-${loc.name}`).value.trim();
+      const reviewText = document.getElementById(`review-input-${loc.name}`).value.trim();
+
+      // Kiểm tra nếu tên hoặc nhận xét trống thì báo lỗi
+      if (usernameInput === "" || reviewText === "") {
+        alert("Vui lòng nhập đầy đủ TÊN và NỘI DUNG nhận xét!");
+        return; // Không cho gửi nếu thiếu
+      }
+
+      // 🧩 Tạo HTML mới cho nhận xét để thêm vào khu vực đánh giá
+      var newReviewHTML = `
+        <div style="text-align: left; margin-top: 40px;">
+          <strong>${usernameInput}</strong>  <!-- Tên người nhận xét -->
+          <p style="font-style: italic;">"${reviewText}"</p> <!-- Nội dung nhận xét -->
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="${loc.imageUrl}" alt="Avatar" style="width:30px;height:30px;border-radius:50%;"> <!-- Avatar mặc định -->
+            <span style="color: orange;">⭐ (5/5)</span> <!-- Số sao 5/5 -->
+          </div>
+        </div>
+        <hr/>
+      `;
+
+      // 👉 Thêm nhận xét mới vào reviews section
+      reviewsSection.innerHTML += newReviewHTML;
+
+      // Ẩn lại form nhập nhận xét sau khi gửi thành công
+      reviewForm.style.display = "none";
+
+      // Reset ô nhập tên và nội dung về trống
+      document.getElementById(`username-input-${loc.name}`).value = "";
+      document.getElementById(`review-input-${loc.name}`).value = "";
+
+      // Thông báo gửi thành công
+      alert(`Bạn đã gửi nhận xét cho ${loc.name}: "${reviewText}"`);
+    };
+  }
+});
+
+    });
+
+    // Hàm mở sidebar chi tiết
+    function openSidebar(place) {
+      sidebar.style.display = "block";
+      sidebarTitle.innerText = place.name;
+      currentPlace = place;
+      loadReviews(place.name);
+
+      // 6. Bắt sự kiện cho nút "Tìm đường tới đây"
+      const routeToHereBtn = document.getElementById("route-to-here-btn");
+      if (routeToHereBtn) {
+        routeToHereBtn.onclick = function () {
+          if (!currentMarker) {
+            alert("Bạn cần lấy vị trí hiện tại trước!");
+            return;
+          }
+          if (!place) {
+            alert("Không tìm thấy địa điểm này!");
+            return;
+          }
+
+          if (routeControl) {
+            map.removeControl(routeControl);
+          }
+
+          routeControl = L.Routing.control({
+            waypoints: [
+              L.latLng(
+                currentMarker.getLatLng().lat,
+                currentMarker.getLatLng().lng
+              ),
+              L.latLng(place.lat, place.lng),
+            ],
+            routeWhileDragging: true,
+            language: "vi",
+            createMarker: () => null,
+          }).addTo(map);
+        };
+      }
+    }
+
+    // 4. Xử lý nút "Lấy vị trí hiện tại"
+    document
+      .getElementById("locate-btn")
+      .addEventListener("click", function () {
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(
+            function (position) {
+              var lat = position.coords.latitude;
+              var lng = position.coords.longitude;
+
+              document.querySelector(".marker-position").innerHTML =
+                "Vị trí hiện tại: " + lat.toFixed(6) + ", " + lng.toFixed(6);
+
+              currentMarker = L.marker([lat, lng], {
+                icon: L.icon({
+                  iconUrl: '{% static "leaflet/images/marker-icon.png" %}',
+                  iconSize: [25, 41],
+                  iconAnchor: [12, 41],
+                  popupAnchor: [1, -34],
+                }),
+              }).addTo(map);
+
+              currentMarker.bindPopup("Bạn đang ở đây!").openPopup();
+              map.setView([lat, lng], 15);
+            },
+            function (error) {
+              alert("Lỗi khi lấy vị trí: " + error.message);
+            }
+          );
+        } else {
+          alert("Trình duyệt của bạn không hỗ trợ Geolocation.");
+        }
+      });
+    // 5. Xử lý nút "X" để tắt đường đi và định vị hiện tại
+    document.getElementById("clear-btn").addEventListener("click", function () {
+      console.log("Đã bấm nút Xóa!");
+
+      if (currentMarker) {
+        map.removeLayer(currentMarker);
+        currentMarker = null;
+      }
+      if (routeControl) {
+        map.removeControl(routeControl);
+        routeControl = null;
+      }
+      document.querySelector(".marker-position").innerHTML = "";
+    });
+    //7. Sự kiện tìm kiếm địa điểm bằng Enter
+
+    document.getElementById("search").addEventListener("input", function (e) {
+      const keyword = e.target.value.toLowerCase().trim();
+      if (!keyword) return;
+
+      let matchedLoc = null;
+
+      locations.forEach((loc) => {
+        if (loc.name.toLowerCase().startsWith(keyword)) {
+          matchedLoc = loc;
+        }
+      });
+
+      if (matchedLoc) {
+        map.setView([matchedLoc.lat, matchedLoc.lng], 16);
+        L.popup()
+          .setLatLng([matchedLoc.lat, matchedLoc.lng])
+          .setContent(
+            `<strong>${matchedLoc.name}</strong><br>${matchedLoc.address}`
+          )
+          .openOn(map);
+      }
+    });
+
+    // 8. Sự kiện gợi ý địa điểm gần vị trí hiện tại 3km
+    document
+      .getElementById("suggest-btn")
+      .addEventListener("click", function () {
+        if (!currentMarker) {
+          alert("Bạn cần lấy vị trí hiện tại trước!");
+          return;
+        }
+
+        const userLatLng = currentMarker.getLatLng();
+        const nearbyLocations = [];
+
+        locations.forEach((loc) => {
+          const distance = userLatLng.distanceTo([loc.lat, loc.lng]); // tính khoảng cách (m)
+          if (distance <= 3000) {
+            // ✅ Chỉ lấy địa điểm trong vòng 3km
+            nearbyLocations.push({
+              loc: loc,
+              distance: distance,
+            });
+          }
+        });
+
+        if (nearbyLocations.length > 0) {
+          // Sắp xếp địa điểm theo khoảng cách gần nhất
+          nearbyLocations.sort((a, b) => a.distance - b.distance);
+
+          const nearest = nearbyLocations[0]; // lấy địa điểm gần nhất trong số <= 3km
+
+          map.setView([nearest.loc.lat, nearest.loc.lng], 16);
+          L.popup()
+            .setLatLng([nearest.loc.lat, nearest.loc.lng])
+            .setContent(
+              `<strong>${nearest.loc.name}</strong><br>${
+                nearest.loc.address
+              }<br><em>Cách bạn khoảng ${Math.round(nearest.distance)} mét</em>`
+            )
+            .openOn(map);
+        } else {
+          alert("Không tìm thấy địa điểm nào gần bạn trong bán kính 3km.");
+        }
+      });
+  }
+</script>
+
+{% endblock %}

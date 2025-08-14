@@ -1,0 +1,23 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+
+# Ảnh sinh ra bởi collectstatic (nếu có)
+staticfiles/
+media/
+
+# Môi trường ảo
+venv/
+.env
+*.env
+
+# VS Code và IDE
+.vscode/
+.idea/
+
+# Django migrations (KEEP nếu bạn muốn chia sẻ schema)
+# Nếu muốn giữ migrations thì xóa 2 dòng dưới
+**/migrations/
+!**/migrations/__init__.py

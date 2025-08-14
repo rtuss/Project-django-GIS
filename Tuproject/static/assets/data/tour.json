@@ -1,0 +1,472 @@
+[
+  {
+    "name": "Dinh Độc Lập",
+    "address": "Phường Bến Thành, Quận 1, Hồ Chí Minh, Việt Nam",
+    "openHours": "8:00 - 15:30",
+    "description": "Dinh Độc Lập là di tích lịch sử nổi tiếng, nơi ghi dấu sự kiện kết thúc chiến tranh Việt Nam năm 1975. Công trình mang đậm kiến trúc hiện đại và giá trị văn hóa to lớn.",
+    "imageUrl": "/static/assets/img/Dinh_Độc_Lập_vào_năm_2024.png",
+    "lat": 10.777278758573518,
+    "lng": 106.69524845049466,
+    "comments": [
+      "Kiến trúc rất ấn tượng",
+      "Nơi lưu giữ nhiều dấu ấn lịch sử",
+      "Rất đáng để tham quan"
+    ],
+    "rating": 4, 
+
+    "reviews": [
+      {
+        "user": "Tú Trần",
+        "comment": "Dinh rất trang nghiêm và đẹp lắm",
+        "user_rating": 5.0,
+        "avatar": "/static/assets/img/avatar/Avator-2.png"
+      }
+    ]
+  },
+  {
+    "name": "Nhà thờ Đức Bà",
+    "address": "Số 1 Công xã Paris, Phường Bến Nghé, Quận 1, Hồ Chí Minh, Việt Nam",
+    "openHours": "8:00 - 17:00",
+    "description": "Nhà thờ Đức Bà là biểu tượng kiến trúc Pháp tại Sài Gòn với thiết kế độc đáo và ý nghĩa lịch sử sâu sắc.",
+    "imageUrl": "/static/assets/img/Nhà_thờ_Đức_Bà.png",
+    "lat": 10.780112213918065,
+    "lng": 106.69901889467435,
+    "comments": [
+      "Kiến trúc Pháp cổ điển tuyệt đẹp",
+      "Địa điểm check-in nổi tiếng",
+      "Không gian rất yên bình"
+    ],
+    "rating": 4,
+
+    "reviews": [
+      {
+        "user": "Lan Nguyễn",
+        "comment": "Nhà thờ rất đẹp và cổ kính, thích hợp chụp hình.",
+        "user_rating": 4.8,
+        "avatar": "/static/assets/img/avatar/Avator-1.png"
+      }
+    ]
+  },
+  {
+    "name": "Nhà hát thành phố",
+    "address": "Số 7 Công Trường Lam Sơn, Phường Bến Nghé, Quận 1, Hồ Chí Minh, Việt Nam",
+    "openHours": "9:00 - 22:00",
+    "description": "Nhà hát Thành phố Hồ Chí Minh mang đậm nét kiến trúc Pháp cổ điển, thường xuyên tổ chức các buổi biểu diễn nghệ thuật đặc sắc.",
+    "imageUrl": "/static/assets/img/Nhà_hát_Thành_phố.png",
+    "lat": 10.776791659034478,
+    "lng": 106.70294334864323,
+    "comments": [
+      "Nơi tổ chức nhiều chương trình nghệ thuật hay",
+      "Không gian sang trọng",
+      "Vị trí trung tâm thuận tiện"
+    ],
+    "rating": 4,
+
+    "reviews": [
+      {
+        "user": "Bình Minh",
+        "comment": "Nhà hát rất đẹp, chương trình chất lượng cao!",
+        "user_rating": 4.9,
+        "avatar": "/static/assets/img/avatar/Avator-5.png"
+      }
+    ]
+  },
+  {
+    "name": "Tòa nhà Bitexco",
+    "address": "Số 2 Hải Triều, Phường Bến Nghé, Quận 1, Hồ Chí Minh, Việt Nam",
+    "openHours": "8:00 - 22:00",
+    "description": "Tòa nhà Bitexco là biểu tượng của sự phát triển hiện đại, nổi tiếng với đài quan sát Skydeck ở tầng 49.",
+    "imageUrl": "/static/assets/img/Bitexco_Tower.png",
+    "lat": 10.772279003084117,
+    "lng": 106.70439119467417,
+    "comments": [
+      "View thành phố cực đẹp",
+      "Biểu tượng hiện đại của Sài Gòn",
+      "Đáng trải nghiệm Skydeck"
+    ],
+    "rating": 4,
+
+    "reviews": [
+      {
+        "user": "Huy Lê",
+        "comment": "Skydeck rất đẹp, ngắm thành phố ban đêm siêu ảo!",
+        "user_rating": 5.0,
+        "avatar": "/static/assets/img/avatar/Avator-1.png"
+      }
+    ]
+  },
+  {
+    "name": "Thảo cầm viên",
+    "address": "Số 2 Nguyễn Bỉnh Khiêm, Phường Bến Nghé, Quận 1, Hồ Chí Minh, Việt Nam",
+    "openHours": "7:00 - 18:30",
+    "description": "Thảo Cầm Viên là vườn thú và công viên lớn nhất tại thành phố, nơi bảo tồn nhiều loài động thực vật quý hiếm.",
+    "imageUrl": "/static/assets/img/Thảo_Cầm_Viên.png",
+    "lat": 10.787555713379895,
+    "lng": 106.7050029504949,
+    "comments": [
+      "Nhiều loài thú quý hiếm",
+      "Không gian xanh mát",
+      "Nơi vui chơi lý tưởng cho gia đình"
+    ],
+    "rating": 4,
+    "reviews": [
+      {
+        "user": "Vy Nguyễn",
+        "comment": "Chỗ này nhiều cây xanh, mát mẻ cực kỳ!",
+        "user_rating": 4.7,
+        "avatar": "/static/assets/img/avatar/Avator-2.png"
+      }
+    ]
+  },
+  {
+    "name": "Bảo tàng Lịch sử TP.HCM",
+    "address": "Số 2 Nguyễn Bỉnh Khiêm, Phường Bến Nghé, Quận 1, Hồ Chí Minh, Việt Nam",
+    "openHours": "8:00 - 17:00",
+    "description": "Bảo tàng lưu giữ hơn 30.000 hiện vật từ thời cổ đại đến hiện đại, phản ánh lịch sử phát triển của Việt Nam.",
+    "imageUrl": "/static/assets/img/Bảo_tàng_Lịch_sử_TPHCM.png",
+    "lat": 10.788243616784005,
+    "lng": 106.70466472165906,
+    "comments": [
+      "Trưng bày rất nhiều hiện vật quý",
+      "Không gian yên tĩnh",
+      "Tìm hiểu lịch sử cực kỳ thú vị"
+    ],
+    "rating": 4,
+    "reviews": [
+      {
+        "user": "Trọng Phú",
+        "comment": "Bảo tàng nhiều cổ vật cực kỳ giá trị!",
+        "user_rating": 4.9,
+        "avatar": "/static/assets/img/avatar/Avator-1.png"
+      }
+    ]
+  },
+  {
+    "name": "Bảo tàng TP.HCM",
+    "address": "65 Lý Tự Trọng, Phường Bến Nghé, Quận 1, Hồ Chí Minh, Việt Nam",
+    "openHours": "8:00 - 17:00",
+    "description": "Bảo tàng TP.HCM lưu giữ nhiều hiện vật về lịch sử hình thành và phát triển của thành phố qua các thời kỳ.",
+    "imageUrl": "/static/assets/img/Bảo_tàng_TPHCM.png",
+    "lat": 10.776334476583843,
+    "lng": 106.69946520446365,
+    "comments": [
+      "Kiến trúc đẹp mắt",
+      "Nhiều hiện vật lịch sử hấp dẫn",
+      "Rất bổ ích cho người yêu lịch sử"
+    ],
+    "rating": 4,
+    "reviews": [
+      {
+        "user": "Phương Mai",
+        "comment": "Không gian rộng rãi, trưng bày đẹp mắt!",
+        "user_rating": 4.8,
+        "avatar": "/static/assets/img/avatar/Avator-3.png"
+      }
+    ]
+},
+{
+    "name": "Bảo tàng Tôn Đức Thắng",
+    "address": "5 Tôn Đức Thắng, Phường Bến Nghé, Quận 1, Hồ Chí Minh, Việt Nam",
+    "openHours": "8:00 - 16:30",
+    "description": "Bảo tàng Tôn Đức Thắng trưng bày cuộc đời và sự nghiệp của Chủ tịch Tôn Đức Thắng - vị lãnh đạo vĩ đại của Việt Nam.",
+    "imageUrl": "/static/assets/img/Bảo_tàng_Tôn_Đức_Thắng.png",
+    "lat": 10.777572758295285,
+    "lng": 106.70657325049476,
+    "comments": [
+      "Không gian yên bình",
+      "Tư liệu lịch sử quý giá",
+      "Đáng để tìm hiểu thêm"
+    ],
+    "rating": 4,
+    "reviews": [
+      {
+        "user": "Thanh Nam",
+        "comment": "Nơi lưu giữ nhiều câu chuyện hay về bác Tôn.",
+        "user_rating": 4.7,
+        "avatar": "/static/assets/img/avatar/Avator-4.png"
+      }
+    ]
+},
+{
+    "name": "Chợ Bến Thành",
+    "address": "Lê Lợi, Phường Bến Thành, Quận 1, Hồ Chí Minh, Việt Nam",
+    "openHours": "7:00 - 19:00",
+    "description": "Chợ Bến Thành là biểu tượng thương mại lâu đời, nơi bạn có thể tìm thấy hàng hóa địa phương, thủ công mỹ nghệ và ẩm thực đặc sản.",
+    "imageUrl": "/static/assets/img/Chợ_Bến_Thành.png",
+    "lat": 10.772759203799433,
+    "lng": 106.69795642165866,
+    "comments": [
+      "Nhiều món ăn ngon",
+      "Địa điểm mua quà lưu niệm tuyệt vời",
+      "Không khí rất sôi động"
+    ],
+    "rating": 4,
+    
+    "reviews": [
+      {
+        "user": "Minh Anh",
+        "comment": "Đi chợ mua sắm quà rất thích!",
+        "user_rating": 5.0,
+        "avatar": "/static/assets/img/avatar/Avator-5.png"
+      }
+    ]
+},
+{
+    "name": "Bến Bạch Đằng",
+    "address": "Đường Tôn Đức Thắng, Phường Bến Nghé, Quận 1, Hồ Chí Minh, Việt Nam",
+    "openHours": "24/24",
+    "description": "Bến Bạch Đằng là công viên ven sông nổi tiếng, nơi lý tưởng để tản bộ và ngắm cảnh về đêm tuyệt đẹp.",
+    "imageUrl": "/static/assets/img/Bến_Bạch_Đằng.png",
+    "lat": 10.775924021947208,
+    "lng": 106.70683074864317,
+    "comments": [
+      "Không gian ven sông mát mẻ",
+      "Cảnh đêm lung linh",
+      "Đi bộ buổi tối rất tuyệt"
+    ],
+    "rating": 4,
+    "reviews": [
+      {
+        "user": "Hoài Nam",
+        "comment": "View sông Sài Gòn về đêm quá đẹp!",
+        "user_rating": 4.9,
+        "avatar": "/static/assets/img/avatar/Avator-3.png"
+      }
+    ]
+},
+{
+    "name": "Đường sách Nguyễn Văn Bình",
+    "address": "Nguyễn Văn Bình, Phường Bến Nghé, Quận 1, Hồ Chí Minh, Việt Nam",
+    "openHours": "8:00 - 22:00",
+    "description": "Đường sách Nguyễn Văn Bình là nơi lý tưởng cho những ai yêu thích sách và các hoạt động văn hóa đọc.",
+    "imageUrl": "/static/assets/img/Đường_sách_Nguyễn_Văn_Bình.png",
+    "lat": 10.780743560475427,
+    "lng": 106.69971730631522,
+    "comments": [
+      "Nhiều gian hàng sách hay",
+      "Không gian văn hóa tuyệt vời",
+      "Cà phê sách rất thú vị"
+    ],
+    "rating": 4,
+    "reviews": [
+      {
+        "user": "Thúy Vân",
+        "comment": "Đi dạo mua sách cực chill!",
+        "user_rating": 5.0,
+        "avatar": "/static/assets/img/avatar/Avator-1.png"
+      }
+    ]
+},
+{
+    "name": "Bưu điện Thành phố",
+    "address": "2 Công xã Paris, Phường Bến Nghé, Quận 1, Hồ Chí Minh, Việt Nam",
+    "openHours": "7:00 - 19:00",
+    "description": "Bưu điện Thành phố là công trình kiến trúc kiểu Gothic Pháp đẹp bậc nhất, thu hút đông đảo du khách tham quan và chụp ảnh.",
+    "imageUrl": "/static/assets/img/Bưu_điện_Thành_phố.png",
+    "lat": 10.780113139856347,
+    "lng": 106.69977324864325,
+    "comments": [
+      "Kiến trúc Pháp tuyệt đẹp",
+      "Bên trong rất cổ kính",
+      "Điểm check-in không thể bỏ lỡ"
+    ],
+    "rating": 4,
+    "reviews": [
+      {
+        "user": "Hương Giang",
+        "comment": "Chụp hình ở đây cực kỳ đẹp và sang!",
+        "user_rating": 4.9,
+        "avatar": "/static/assets/img/avatar/Avator-5.png"
+      }
+    ]
+},
+
+{
+  "name": "Chùa Pháp Hoa",
+  "address": "870 Trường Sa, Phường 14, Quận 3, Hồ Chí Minh, Việt Nam",
+  "openHours": "6:00 - 20:00",
+  "description": "Chùa Pháp Hoa nổi bật với kiến trúc đậm nét Phật giáo, yên tĩnh giữa lòng thành phố, là điểm đến tâm linh cho nhiều Phật tử.",
+  "imageUrl": "/static/assets/img/Chùa_Pháp_Hoa.png",
+  "lat": 10.78657981049949,
+  "lng": 106.68142760837958,
+  "comments": [
+    "Không gian yên bình",
+    "Kiến trúc đẹp và trang nghiêm",
+    "Thích hợp để tĩnh tâm"
+  ],
+  "rating": 4,
+  "reviews": [
+    {
+      "user": "Minh Nhật",
+      "comment": "Chùa yên tĩnh và rất đẹp, rất thích hợp thiền định.",
+      "user_rating": 4.9,
+      "avatar": "/static/assets/img/avatar/Avator-1.png"
+    }
+  ]
+},
+{
+  "name": "Chùa Ngọc Hoàng",
+  "address": "73 Mai Thị Lựu, Phường Đa Kao, Quận 1, Hồ Chí Minh, Việt Nam",
+  "openHours": "7:00 - 18:00",
+  "description": "Chùa Ngọc Hoàng là một trong những ngôi chùa cổ kính nổi tiếng, thu hút đông đảo du khách và người dân đến cầu duyên, cầu con.",
+  "imageUrl": "/static/assets/img/Chùa_Ngọc_Hoàng.png",
+  "lat": 10.792164914591499,
+  "lng": 106.69817909488847,
+  "comments": [
+    "Chùa rất linh thiêng",
+    "Nhiều khách du lịch ghé thăm",
+    "Cầu duyên rất hiệu nghiệm"
+  ],
+  "rating": 4,
+  "reviews": [
+    {
+      "user": "Ngọc Anh",
+      "comment": "Đã đi cầu duyên và thấy rất linh ứng.",
+      "user_rating": 5.0,
+      "avatar": "/static/assets/img/avatar/Avator-2.png"
+    }
+  ]
+},
+{
+  "name": "Landmark 81",
+  "address": "720A Điện Biên Phủ, Phường 22, Quận Bình Thạnh, Hồ Chí Minh, Việt Nam",
+  "openHours": "9:00 - 22:00",
+  "description": "Landmark 81 là tòa nhà cao nhất Việt Nam, biểu tượng hiện đại của TP.HCM với khu mua sắm, giải trí và đài quan sát tuyệt đẹp.",
+  "imageUrl": "/static/assets/img/Landmark_81.png",
+  "lat": 10.795354285581016,
+  "lng": 106.72198870652538,
+  "comments": [
+    "View thành phố cực đẹp",
+    "Mua sắm và ẩm thực đỉnh cao",
+    "Đài quan sát cực kỳ ấn tượng"
+  ],
+  "rating": 4,
+  "reviews": [
+    {
+      "user": "Hoàng Nam",
+      "comment": "Đài quan sát trên tầng cao cực kỳ mãn nhãn!",
+      "user_rating": 5.0,
+      "avatar": "/static/assets/img/avatar/Avator-4.png"
+    }
+  ]
+},
+{
+  "name": "Cầu Ba Son",
+  "address": "Quận 1, Hồ Chí Minh, Việt Nam",
+  "openHours": "24/24",
+  "description": "Cầu Ba Son (hay còn gọi là cầu Thủ Thiêm 2) là cây cầu dây văng hiện đại, kết nối trung tâm TP.HCM với Khu đô thị Thủ Thiêm.",
+  "imageUrl": "/static/assets/img/Cầu_Ba_Son.png",
+  "lat": 10.78064120003089,
+  "lng": 106.70860189488843,
+  "comments": [
+    "Cầu thiết kế rất đẹp",
+    "Chụp ảnh sống ảo cực kỳ thích",
+    "Ngắm cảnh thành phố tuyệt vời"
+  ],
+  "rating": 4,
+  "reviews": [
+    {
+      "user": "Thùy Dung",
+      "comment": "Chụp ảnh ở đây siêu đẹp luôn!",
+      "user_rating": 4.9,
+      "avatar": "/static/assets/img/avatar/Avator-2.png"
+    }
+  ]
+},
+{
+  "name": "Đầm Sen",
+  "address": "3 Hòa Bình, Phường 3, Quận 11, Hồ Chí Minh, Việt Nam",
+  "openHours": "8:00 - 18:00",
+  "description": "Đầm Sen là khu vui chơi giải trí lớn, với công viên nước, công viên văn hóa và nhiều hoạt động giải trí hấp dẫn cho mọi lứa tuổi.",
+  "imageUrl": "/static/assets/img/Đầm_Sen.png",
+  "lat": 10.766340408981787,
+  "lng": 106.64190432372453,
+  "comments": [
+    "Rất nhiều trò chơi vui",
+    "Phù hợp đi cùng gia đình",
+    "Công viên nước tuyệt vời"
+  ],
+  "rating": 4,
+  "reviews": [
+    {
+      "user": "Quốc Bảo",
+      "comment": "Cả ngày vui chơi ở đây cũng không chán!",
+      "user_rating": 4.8,
+      "avatar": "/static/assets/img/avatar/Avator-1.png"
+    }
+  ]
+},
+{
+  "name": "Nhà thờ Tân Định",
+  "address": "289 Hai Bà Trưng, Phường 8, Quận 3, Hồ Chí Minh, Việt Nam",
+  "openHours": "5:00 - 19:00",
+  "description": "Nhà thờ Tân Định nổi bật với màu hồng đặc trưng, là một trong những nhà thờ cổ kính và nổi tiếng nhất Sài Gòn.",
+  "imageUrl": "/static/assets/img/Nhà_thờ_Tân_Định.png",
+  "lat": 10.788799614154003,
+  "lng": 106.69077545441536,
+  "comments": [
+    "Màu hồng siêu nổi bật",
+    "Kiến trúc Pháp rất đẹp",
+    "Chụp hình cực kỳ ăn ảnh"
+  ],
+  "rating": 4,
+  "reviews": [
+    {
+      "user": "Bảo Ngọc",
+      "comment": "Nhà thờ màu hồng rất dễ thương!",
+      "user_rating": 5.0,
+      "avatar": "/static/assets/img/avatar/Avator-5.png"
+    }
+  ]
+},
+{
+  "name": "Ga Metro Thảo Điền",
+  "address": "Xa lộ Hà Nội, Phường Thảo Điền, TP Thủ Đức, Hồ Chí Minh, Việt Nam",
+  "openHours": "6:00 - 22:00",
+  "description": "Ga Metro Thảo Điền thuộc tuyến Metro số 1, là điểm kết nối thuận tiện giữa trung tâm thành phố và khu vực Thảo Điền năng động.",
+  "imageUrl": "/static/assets/img/Ga_Metro_Thảo_Điền.png",
+  "lat": 10.800761991468086,
+  "lng": 106.73371966605232,
+  "comments": [
+    "Rất hiện đại",
+    "Kết nối nhanh chóng",
+    "Vị trí thuận tiện"
+  ],
+  "rating": 4,
+  "reviews": [
+    {
+      "user": "Gia Hân",
+      "comment": "Đi lại nhanh, tiết kiệm thời gian di chuyển.",
+      "user_rating": 4.7,
+      "avatar": "/static/assets/img/avatar/Avator-5.png"
+    }
+  ]
+},
+{
+  "name": "Ga Metro Nhà hát TP",
+  "address": "Lê Lợi, Phường Bến Nghé, Quận 1, Hồ Chí Minh, Việt Nam",
+  "openHours": "6:00 - 22:00",
+  "description": "Ga Metro Nhà hát TP.HCM nằm ngay trung tâm Quận 1, gần các địa điểm du lịch nổi tiếng, rất thuận tiện cho du khách.",
+  "imageUrl": "/static/assets/img/Ga_Metro_Nhà_hát_TP.png",
+  "lat": 10.77638307560405,
+  "lng": 106.70257697053675,
+  "comments": [
+    "Vị trí đắc địa",
+    "Thuận tiện cho việc tham quan trung tâm",
+    "Hạ tầng rất hiện đại"
+  ],
+  "rating": 4,
+  "reviews": [
+    {
+      "user": "Minh Phương",
+      "comment": "Ga Metro siêu tiện lợi khi khám phá trung tâm Sài Gòn.",
+      "user_rating": 4.9,
+      "avatar": "/static/assets/img/avatar/Avator-4.png"
+    }
+  ]
+}
+
+
+
+ 
+] 
